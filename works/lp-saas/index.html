@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShiftPilot | シフト作成を自動化するクラウドサービス（自主制作サンプル）</title>
+<meta name="description" content="架空のSaaS「ShiftPilot」のランディングページ（ポートフォリオ用の自主制作サンプル）">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#2155f5;--pri-d:#1238b8;--ink:#0f1b33;--sub:#5b6680;--bg:#f4f7fe;--line:#dfe5f3;--acc:#ff8a3d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans JP",sans-serif;color:var(--ink);line-height:1.8;background:#fff}
+a{color:inherit;text-decoration:none}
+.sample-bar{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:6px 12px}
+.wrap{max-width:1120px;margin:auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:900;font-size:20px;display:flex;gap:8px;align-items:center}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--pri),#6a8cff);display:grid;place-items:center;color:#fff;font-style:normal;font-size:15px}
+.hd nav{display:flex;gap:26px;font-size:14px;align-items:center}
+.cta{background:var(--acc);color:#fff;font-weight:700;padding:12px 26px;border-radius:8px;display:inline-block;transition:.2s;box-shadow:0 6px 16px rgba(255,138,61,.35)}
+.cta:hover{transform:translateY(-2px)}
+.cta.ghost{background:#fff;color:var(--pri);border:2px solid var(--pri);box-shadow:none}
+.hero{background:linear-gradient(180deg,var(--bg),#fff);padding:80px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+.badge{display:inline-block;background:#e4ebff;color:var(--pri);font-weight:700;font-size:13px;padding:4px 14px;border-radius:999px}
+.hero h1{font-size:clamp(30px,4.4vw,46px);line-height:1.45;font-weight:900;margin:18px 0}
+.hero h1 em{font-style:normal;color:var(--pri);background:linear-gradient(transparent 70%,#ffe2cc 70%)}
+.hero p{color:var(--sub)}
+.hero .btns{display:flex;gap:14px;margin-top:32px;flex-wrap:wrap}
+.hero .note{font-size:12px;color:var(--sub);margin-top:12px}
+.mock{background:#fff;border-radius:16px;box-shadow:0 24px 60px rgba(33,85,245,.18);padding:18px;border:1px solid var(--line)}
+.mock .bar{display:flex;gap:6px;margin-bottom:14px}.mock .bar b{width:10px;height:10px;border-radius:50%;background:#e1e6f2}
+.cal{display:grid;grid-template-columns:70px repeat(5,1fr);gap:4px;font-size:11px}
+.cal div{padding:6px 4px;border-radius:5px;text-align:center}
+.cal .h{color:var(--sub);font-weight:700}
+.cal .n{text-align:left;font-weight:700}
+.s1{background:#dfe8ff;color:var(--pri-d)}.s2{background:#ffe8d7;color:#b5571a}.s3{background:#e2f6ea;color:#1d7a45}.off{background:#f3f4f8;color:#a3abbd}
+.logos{padding:40px 0;border-bottom:1px solid var(--line)}
+.logos p{text-align:center;font-size:13px;color:var(--sub);margin-bottom:18px}
+.logos ul{display:flex;justify-content:center;gap:48px;list-style:none;flex-wrap:wrap;color:#9aa4bb;font-weight:900;font-size:18px;letter-spacing:.05em}
+section{padding:96px 0}
+.st{text-align:center;margin-bottom:56px}
+.st small{color:var(--pri);font-weight:700;letter-spacing:.2em;font-size:13px}
+.st h2{font-size:clamp(24px,3.2vw,34px);font-weight:900;line-height:1.5;margin-top:6px}
+.pain{background:var(--bg)}
+.pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pain-card{background:#fff;border-radius:14px;padding:28px;border:1px solid var(--line)}
+.pain-card .ic{font-size:32px}
+.pain-card h3{font-size:17px;margin:10px 0 6px}
+.pain-card p{font-size:14px;color:var(--sub)}
+.arrow{text-align:center;font-size:22px;font-weight:900;margin-top:48px}
+.arrow span{color:var(--pri)}
+.feat{display:grid;gap:72px}
+.feat-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.feat-row:nth-child(even) .fv{order:2}
+.fv{aspect-ratio:4/3;border-radius:18px;background:linear-gradient(135deg,#e7edff,#f6f8ff);display:grid;place-items:center;font-size:72px;border:1px solid var(--line)}
+.feat-row .num{font-weight:900;color:var(--pri);font-size:14px}
+.feat-row h3{font-size:24px;line-height:1.5;margin:8px 0 14px}
+.feat-row p{color:var(--sub)}
+.stats{background:var(--pri);color:#fff}
+.stats .grid{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:24px}
+.stats b{font-size:52px;font-weight:900;display:block;line-height:1.2}
+.stats b small{font-size:20px}
+.stats p{opacity:.85;font-size:14px}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+.plan{border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column}
+.plan.rec{border:2px solid var(--pri);position:relative;box-shadow:0 16px 40px rgba(33,85,245,.14)}
+.plan.rec::before{content:"人気No.1";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--pri);color:#fff;font-size:12px;font-weight:700;padding:3px 16px;border-radius:999px}
+.plan h3{font-size:18px}
+.plan .pr{font-size:36px;font-weight:900;margin:10px 0}
+.plan .pr small{font-size:14px;color:var(--sub);font-weight:500}
+.plan ul{list-style:none;font-size:14px;margin:16px 0 28px;flex:1}
+.plan li{padding:6px 0 6px 24px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--pri);font-weight:900}
+.plan .cta{text-align:center}
+.faq{background:var(--bg)}
+.faq-list{max-width:800px;margin:auto}
+details{background:#fff;border-radius:12px;margin-bottom:12px;border:1px solid var(--line)}
+summary{padding:20px 24px;font-weight:700;cursor:pointer;list-style:none;position:relative;padding-right:48px}
+summary::before{content:"Q.";color:var(--pri);margin-right:8px}
+summary::after{content:"+";position:absolute;right:24px;font-size:22px;top:14px;color:var(--pri)}
+details[open] summary::after{content:"−"}
+details p{padding:0 24px 20px;color:var(--sub);font-size:15px}
+.final{background:linear-gradient(135deg,var(--pri),#5b7dff);color:#fff;text-align:center;border-radius:24px;padding:64px 24px;margin:0 24px}
+.final h2{font-size:clamp(22px,3vw,32px);font-weight:900;line-height:1.5}
+.final p{opacity:.9;margin:14px 0 30px}
+form.lead{max-width:520px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:10px}
+form.lead input{padding:14px 16px;border-radius:8px;border:0;font:inherit}
+form.lead button{border:0;cursor:pointer;font:inherit}
+.thanks{display:none;margin-top:16px;font-weight:700}
+footer{text-align:center;color:var(--sub);font-size:13px;padding:48px 24px}
+@media(max-width:860px){
+ .hd nav a:not(.cta){display:none}
+ .hero .wrap,.feat-row{grid-template-columns:1fr}
+ .feat-row:nth-child(even) .fv{order:0}
+ .pain-grid,.price-grid,.stats .grid{grid-template-columns:1fr}
+ section{padding:72px 0}
+ form.lead{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="sample-bar">※ポートフォリオ用の自主制作サンプルです。サービス名・企業名・数値はすべて架空のものです。</div>
+<header><div class="wrap hd">
+ <a href="#" class="logo"><i>S</i>ShiftPilot</a>
+ <nav><a href="#feature">機能</a><a href="#price">料金</a><a href="#faq">よくある質問</a><a href="#trial" class="cta">無料で試す</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+ <div>
+  <span class="badge">飲食・小売・介護の店舗向け</span>
+  <h1>毎月10時間かかる<br>シフト作成を、<em>5分</em>に。</h1>
+  <p>スタッフの希望をスマホで集めて、ボタンひとつで自動作成。人件費や労務ルールも考えて、最適なシフトを提案します。</p>
+  <div class="btns"><a href="#trial" class="cta">14日間無料で試す</a><a href="#feature" class="cta ghost">機能を見る</a></div>
+  <p class="note">クレジットカード登録不要・最短1分で利用開始</p>
+ </div>
+ <div class="mock" aria-hidden="true">
+  <div class="bar"><b></b><b></b><b></b></div>
+  <div class="cal" id="cal"></div>
+ </div>
+</div></section>
+
+<div class="logos"><div class="wrap"><p>導入企業（イメージ）</p><ul><li>MORI CAFE</li><li>Hinata Care</li><li>TSUKI MART</li><li>LUMO</li><li>Kumo Bakery</li></ul></div></div>
+
+<section class="pain"><div class="wrap">
+ <div class="st"><small>PROBLEM</small><h2>シフト作成、こんなお悩みはありませんか？</h2></div>
+ <div class="pain-grid">
+  <div class="pain-card"><div class="ic">📩</div><h3>希望の回収がバラバラ</h3><p>LINE、紙、口頭…。集めるだけで一苦労で、聞き漏れも発生します。</p></div>
+  <div class="pain-card"><div class="ic">🧩</div><h3>パズルのような調整</h3><p>人数・スキル・勤務時間の上限を考えながら、毎月何時間も悩んでいる。</p></div>
+  <div class="pain-card"><div class="ic">💸</div><h3>人件費が読めない</h3><p>作った後に人件費を計算してみたら予算オーバー、ということがよくある。</p></div>
+ </div>
+ <p class="arrow">そのお悩み、<span>ShiftPilot</span>がまとめて解決します</p>
+</div></section>
+
+<section id="feature"><div class="wrap">
+ <div class="st"><small>FEATURE</small><h2>現場の声から生まれた、3つの機能</h2></div>
+ <div class="feat">
+  <div class="feat-row"><div class="fv">📱</div><div><span class="num">FEATURE 01</span><h3>希望シフトはスマホで回収</h3><p>スタッフはアプリ不要。URLを開いて日付をタップするだけ。未提出者にはリマインドが自動で届きます。</p></div></div>
+  <div class="feat-row"><div class="fv">⚡</div><div><span class="num">FEATURE 02</span><h3>ワンクリックで自動作成</h3><p>必要人数・スキル・連勤制限などの条件を守りつつ、希望をできるだけ反映したシフトを数秒で作ります。</p></div></div>
+  <div class="feat-row"><div class="fv">📊</div><div><span class="num">FEATURE 03</span><h3>人件費をリアルタイムで表示</h3><p>シフトを調整するたびに、人件費と予算との差がその場で分かります。月末の「想定外」がなくなります。</p></div></div>
+ </div>
+</div></section>
+
+<section class="stats"><div class="wrap grid">
+ <div><b data-to="92">0<small>%</small></b><p>作成時間の削減率（イメージ）</p></div>
+ <div><b data-to="1200">0<small>店舗</small></b><p>導入店舗数（イメージ）</p></div>
+ <div><b data-to="4.8">0<small>/5</small></b><p>利用者満足度（イメージ）</p></div>
+</div></section>
+
+<section id="price"><div class="wrap">
+ <div class="st"><small>PRICE</small><h2>料金プラン</h2></div>
+ <div class="price-grid">
+  <div class="plan"><h3>スターター</h3><div class="pr">¥0<small> / 月</small></div><p style="color:var(--sub);font-size:14px">まずは小さく試したい店舗に</p><ul><li>スタッフ10名まで</li><li>希望シフトの回収</li><li>シフト表の共有</li></ul><a href="#trial" class="cta ghost">無料で始める</a></div>
+  <div class="plan rec"><h3>スタンダード</h3><div class="pr">¥4,980<small> / 月・1店舗</small></div><p style="color:var(--sub);font-size:14px">ほとんどの店舗にぴったり</p><ul><li>スタッフ数 無制限</li><li>自動作成エンジン</li><li>人件費シミュレーション</li><li>チャットサポート</li></ul><a href="#trial" class="cta">14日間無料で試す</a></div>
+  <div class="plan"><h3>エンタープライズ</h3><div class="pr">要相談</div><p style="color:var(--sub);font-size:14px">多店舗・本部での管理に</p><ul><li>複数店舗の一括管理</li><li>勤怠・給与システム連携</li><li>専任担当による導入支援</li></ul><a href="#trial" class="cta ghost">資料をダウンロード</a></div>
+ </div>
+</div></section>
+
+<section id="faq" class="faq"><div class="wrap">
+ <div class="st"><small>FAQ</small><h2>よくある質問</h2></div>
+ <div class="faq-list">
+  <details><summary>スタッフにもアカウント登録が必要ですか？</summary><p>いいえ。スタッフは共有URLを開くだけで希望を提出できます。</p></details>
+  <details><summary>今使っている勤怠システムと連携できますか？</summary><p>主要な勤怠システムとCSVでの連携に対応しています。API連携はエンタープライズプランでご相談ください。</p></details>
+  <details><summary>無料期間が終わると自動で課金されますか？</summary><p>されません。無料期間の終了後は、ご自身でプランを選んだ場合のみ課金が始まります。</p></details>
+  <details><summary>導入のサポートはありますか？</summary><p>初期設定をサポートするオンライン説明会を毎週開いています（無料）。</p></details>
+ </div>
+</div></section>
+
+<section id="trial" style="padding:96px 0">
+ <div class="final">
+  <h2>来月のシフトは、<br>ShiftPilotで作りませんか？</h2>
+  <p>メールアドレスだけで、14日間すべての機能をお試しいただけます。</p>
+  <form class="lead" onsubmit="event.preventDefault();this.style.display='none';document.querySelector('.thanks').style.display='block'">
+   <input type="email" required placeholder="メールアドレス" aria-label="メールアドレス">
+   <button class="cta">無料で試す</button>
+  </form>
+  <p class="thanks">ありがとうございます！（デモのため実際には送信されません）</p>
+ </div>
+</section>
+
+<footer>© ShiftPilot（架空サービス / 自主制作サンプル）</footer>
+
+<script>
+const days=['月','火','水','木','金'],staff=['佐藤','鈴木','高橋','田中','伊藤','渡辺'],types=[['s1','早番'],['s2','遅番'],['s3','通し'],['off','休']];
+let h='<div></div>'+days.map(d=>`<div class="h">${d}</div>`).join('');
+staff.forEach((s,i)=>{h+=`<div class="n">${s}</div>`;days.forEach((_,j)=>{const t=types[(i*3+j*2)%4];h+=`<div class="${t[0]}">${t[1]}</div>`})});
+document.getElementById('cal').innerHTML=h;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const b=e.target,to=+b.dataset.to,u=b.querySelector('small').outerHTML,dec=to%1?1:0,st=performance.now();
+ (function f(t){const p=Math.min((t-st)/1200,1);b.innerHTML=(to*p).toFixed(dec).replace(/\B(?=(\d{3})+(?!\d))/g,',')+u;if(p<1)requestAnimationFrame(f)})(st)}),{threshold:.5});
+document.querySelectorAll('[data-to]').forEach(b=>io.observe(b));
+</script>
+</body>
+</html>

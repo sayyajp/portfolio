@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>旅さがし | 絞り込み機能付き一覧（自主制作サンプル）</title>
+<meta name="description" content="エリア・季節・キーワードで旅行先を絞り込める一覧ページ（ポートフォリオ用の自主制作サンプル）">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#0d9488;--pri-l:#ccfbf1;--ink:#1f2937;--sub:#6b7280;--bg:#f8fafc;--line:#e5e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"M PLUS Rounded 1c",sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+.sample-bar{background:var(--ink);color:#fff;font-size:12px;text-align:center;padding:6px 12px}
+header{background:linear-gradient(120deg,#0d9488,#0ea5e9);color:#fff;padding:44px 20px 64px;text-align:center}
+header h1{font-size:clamp(26px,5vw,38px);font-weight:800}
+header p{opacity:.9;margin-top:6px}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.panel{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:22px 24px;margin-top:-40px;position:relative}
+.row{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:14px}
+.row:last-child{margin-bottom:0}
+.row .lbl{font-weight:800;font-size:14px;width:72px;padding-top:7px;flex-shrink:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 16px;font:inherit;font-size:14px;cursor:pointer;min-height:38px;transition:.15s;color:var(--ink)}
+.chip:hover{border-color:var(--pri)}
+.chip[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff;font-weight:700}
+.search{flex:1;display:flex;gap:10px;flex-wrap:wrap}
+.search input{flex:1;min-width:200px;padding:9px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit}
+.search input:focus{outline:none;border-color:var(--pri)}
+select{padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;margin:26px 0 14px;flex-wrap:wrap;gap:10px}
+.count{font-weight:700}.count b{color:var(--pri);font-size:22px}
+.reset{background:none;border:0;color:var(--pri);font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.reset:disabled{color:#c4c9d1;cursor:default;text-decoration:none}
+.active-tags{display:flex;gap:6px;flex-wrap:wrap}
+.active-tags span{background:var(--pri-l);color:#115e59;font-size:12px;padding:3px 10px;border-radius:999px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;padding-bottom:64px}
+.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line);transition:.2s;animation:in .35s ease}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(15,23,42,.08)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.thumb{aspect-ratio:16/10;display:grid;place-items:center;font-size:52px;position:relative}
+.thumb .area{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.9);font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px}
+.body{padding:14px 16px 16px}
+.body h3{font-size:17px}
+.body p{font-size:13px;color:var(--sub);margin:4px 0 10px}
+.seasons{display:flex;gap:4px;flex-wrap:wrap}
+.seasons span{font-size:11px;border:1px solid var(--line);border-radius:4px;padding:0 6px;color:var(--sub)}
+.empty{text-align:center;padding:56px 20px;background:#fff;border-radius:16px;border:2px dashed var(--line);margin-bottom:64px}
+.empty .ic{font-size:44px}
+.empty h3{margin:8px 0}
+.empty p{color:var(--sub);font-size:14px}
+.empty button{margin-top:16px;background:var(--pri);color:#fff;border:0;border-radius:999px;padding:10px 26px;font:inherit;font-weight:700;cursor:pointer}
+@media(max-width:600px){.row .lbl{width:100%;padding-top:0}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<div class="sample-bar">※ポートフォリオ用の自主制作サンプルです（HTML / CSS / JavaScript のみで実装）。</div>
+<header><h1>🧳 旅さがし</h1><p>エリアと季節で、次の旅先を見つけよう</p></header>
+
+<main class="wrap">
+ <div class="panel" role="search">
+  <div class="row"><span class="lbl">エリア</span><div class="chips" id="areaChips"></div></div>
+  <div class="row"><span class="lbl">季節</span><div class="chips" id="seasonChips"></div></div>
+  <div class="row"><span class="lbl">キーワード</span><div class="search">
+   <input id="kw" type="search" placeholder="例：温泉、紅葉、海" aria-label="キーワード">
+   <select id="sort" aria-label="並び替え"><option value="pop">人気順</option><option value="name">名前順</option><option value="north">北から順</option></select>
+  </div></div>
+ </div>
+
+ <div class="bar">
+  <div class="count" aria-live="polite"><b id="num">0</b> 件の旅先</div>
+  <div class="active-tags" id="tags"></div>
+  <button class="reset" id="reset">条件をリセット</button>
+ </div>
+ <div class="grid" id="grid"></div>
+ <div class="empty" id="empty" hidden><div class="ic">🔍</div><h3>条件に合う旅先が見つかりませんでした</h3><p>条件を減らすか、別のキーワードで探してみてください。</p><button id="reset2">条件をリセットする</button></div>
+</main>
+
+<script>
+const AREAS=['北海道・東北','関東','中部','近畿','中国・四国','九州・沖縄'];
+const SEASONS=['春','夏','秋','冬'];
+const AREA_ORDER=Object.fromEntries(AREAS.map((a,i)=>[a,i]));
+const data=[
+ {n:'富良野・美瑛',a:'北海道・東北',s:['夏'],d:'一面のラベンダー畑と丘の景色',e:'💜',c:'#ede9fe',k:'花 ドライブ',p:95},
+ {n:'札幌',a:'北海道・東北',s:['冬','夏'],d:'雪まつりとグルメを満喫',e:'⛄',c:'#e0f2fe',k:'雪 グルメ ラーメン',p:98},
+ {n:'奥入瀬渓流',a:'北海道・東北',s:['秋','夏'],d:'苔むす渓流を歩く癒やしの旅',e:'🍁',c:'#fef3c7',k:'紅葉 自然 散策',p:72},
+ {n:'銀山温泉',a:'北海道・東北',s:['冬'],d:'ガス灯がともる雪の温泉街',e:'♨️',c:'#fee2e2',k:'温泉 雪 レトロ',p:88},
+ {n:'日光',a:'関東',s:['秋','春'],d:'世界遺産の社寺といろは坂の紅葉',e:'⛩️',c:'#ffedd5',k:'紅葉 世界遺産 歴史',p:84},
+ {n:'鎌倉',a:'関東',s:['春','夏'],d:'あじさいと古都の散歩',e:'🌸',c:'#fce7f3',k:'花 寺 海 散策',p:90},
+ {n:'草津温泉',a:'関東',s:['冬','秋'],d:'湯畑が名物の名湯',e:'♨️',c:'#fef9c3',k:'温泉',p:93},
+ {n:'上高地',a:'中部',s:['夏','秋'],d:'北アルプスに囲まれた絶景',e:'🏔️',c:'#dcfce7',k:'山 自然 紅葉 ハイキング',p:80},
+ {n:'白川郷',a:'中部',s:['冬'],d:'合掌造りの集落と冬のライトアップ',e:'🏘️',c:'#e0e7ff',k:'雪 世界遺産 ライトアップ',p:91},
+ {n:'金沢',a:'中部',s:['春','秋','冬'],d:'兼六園と海の幸を楽しむ',e:'🦀',c:'#fae8ff',k:'グルメ 庭園 歴史',p:87},
+ {n:'京都・嵐山',a:'近畿',s:['春','秋'],d:'竹林と渡月橋、四季の名所',e:'🎋',c:'#d1fae5',k:'紅葉 桜 寺 歴史',p:99},
+ {n:'奈良',a:'近畿',s:['春','秋'],d:'鹿と大仏、古都の旅',e:'🦌',c:'#fef3c7',k:'寺 歴史 世界遺産',p:82},
+ {n:'白浜',a:'近畿',s:['夏'],d:'白い砂浜と温泉が両方楽しめる',e:'🏖️',c:'#cffafe',k:'海 温泉 ビーチ',p:76},
+ {n:'宮島',a:'中国・四国',s:['春','秋'],d:'海に浮かぶ大鳥居',e:'⛩️',c:'#fee2e2',k:'世界遺産 海 紅葉',p:89},
+ {n:'道後温泉',a:'中国・四国',s:['冬','春'],d:'日本最古といわれる温泉',e:'♨️',c:'#ffedd5',k:'温泉 レトロ',p:78},
+ {n:'しまなみ海道',a:'中国・四国',s:['春','夏','秋'],d:'島々をつなぐサイクリングロード',e:'🚲',c:'#e0f2fe',k:'海 サイクリング 絶景',p:74},
+ {n:'由布院',a:'九州・沖縄',s:['秋','冬'],d:'朝霧と温泉のある里',e:'🌫️',c:'#f3e8ff',k:'温泉 自然',p:86},
+ {n:'屋久島',a:'九州・沖縄',s:['春','夏'],d:'樹齢数千年の縄文杉に会いに',e:'🌲',c:'#dcfce7',k:'自然 世界遺産 山 ハイキング',p:70},
+ {n:'石垣島',a:'九州・沖縄',s:['夏','春'],d:'エメラルドの海でシュノーケル',e:'🐠',c:'#ccfbf1',k:'海 ビーチ ダイビング',p:94},
+];
+const state={areas:new Set(),seasons:new Set(),kw:'',sort:'pop'};
+const $=id=>document.getElementById(id);
+function chips(el,list,set){
+ el.innerHTML=list.map(v=>`<button class="chip" aria-pressed="false" data-v="${v}">${v}</button>`).join('');
+ el.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const v=b.dataset.v;set.has(v)?set.delete(v):set.add(v);b.setAttribute('aria-pressed',set.has(v));render();});
+}
+chips($('areaChips'),AREAS,state.areas);chips($('seasonChips'),SEASONS,state.seasons);
+$('kw').addEventListener('input',e=>{state.kw=e.target.value.trim();render()});
+$('sort').addEventListener('change',e=>{state.sort=e.target.value;render()});
+function reset(){state.areas.clear();state.seasons.clear();state.kw='';$('kw').value='';document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed','false'));render()}
+$('reset').onclick=reset;$('reset2').onclick=reset;
+function render(){
+ const kws=state.kw.toLowerCase().split(/[\s　]+/).filter(Boolean);
+ let list=data.filter(x=>(!state.areas.size||state.areas.has(x.a))&&(!state.seasons.size||x.s.some(s=>state.seasons.has(s)))&&kws.every(k=>(x.n+x.d+x.k+x.a).toLowerCase().includes(k)));
+ const sorters={pop:(a,b)=>b.p-a.p,name:(a,b)=>a.n.localeCompare(b.n,'ja'),north:(a,b)=>AREA_ORDER[a.a]-AREA_ORDER[b.a]||b.p-a.p};
+ list.sort(sorters[state.sort]);
+ $('num').textContent=list.length;
+ $('grid').innerHTML=list.map(x=>`<article class="card"><div class="thumb" style="background:${x.c}"><span class="area">${x.a}</span>${x.e}</div><div class="body"><h3>${x.n}</h3><p>${x.d}</p><div class="seasons">${SEASONS.map(s=>x.s.includes(s)?`<span>${s}がおすすめ</span>`:'').join('')}</div></div></article>`).join('');
+ $('empty').hidden=list.length>0;
+ const t=[...state.areas,...state.seasons,...(state.kw?[`「${state.kw}」`]:[])];
+ $('tags').innerHTML=t.map(v=>`<span>${v}</span>`).join('');
+ $('reset').disabled=!t.length;
+}
+render();
+</script>
+</body>
+</html>
